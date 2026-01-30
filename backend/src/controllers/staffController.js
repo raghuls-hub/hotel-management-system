@@ -35,10 +35,16 @@ exports.addStaff = async (req, res) => {
 
     res.status(201).json({ success: true, data: user });
   } catch (err) {
+    console.error('Backend: addStaff error:', err);
     if (err.code === 11000) {
       return res.status(400).json({ success: false, message: 'Email already exists' });
     }
-    res.status(400).json({ success: false, message: err.message });
+    // Return the full message for debugging
+    res.status(400).json({ 
+      success: false, 
+      message: err.message,
+      errors: err.errors ? Object.values(err.errors).map(e => e.message) : undefined
+    });
   }
 };
 

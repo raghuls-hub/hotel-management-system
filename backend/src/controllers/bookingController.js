@@ -49,7 +49,6 @@ exports.createBooking = async (req, res) => {
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1; // Minimum 1 day
 
     const calculatedTotalAmount = (roomDetails.price * diffDays);
-    console.log(calculatedTotalAmount);
     
     const booking = await Booking.create({
       guest,

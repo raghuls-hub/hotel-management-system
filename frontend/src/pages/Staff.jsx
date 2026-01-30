@@ -24,7 +24,9 @@ const Staff = () => {
   const fetchStaff = async () => {
     try {
       const res = await API.get('/staff');
-      setStaff(res.data.data);
+      if (res.data && res.data.data) {
+        setStaff(res.data.data);
+      }
     } catch (error) {
       toast.error('Failed to load staff list');
     } finally {
@@ -46,7 +48,16 @@ const Staff = () => {
       handleCloseModal();
       fetchStaff();
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Action failed');
+      console.error('Staff action error:', error);
+      
+      const backendError = error.response?.data;
+      if (backendError && backendError.errors) {
+        // Show all validation errors
+        backendError.errors.forEach(err => toast.error(err));
+      } else {
+        const message = backendError?.message || error.message || 'Action failed';
+        toast.error(typeof message === 'object' ? JSON.stringify(message) : message);
+      }
     } finally {
       setIsSubmitting(false);
     }
